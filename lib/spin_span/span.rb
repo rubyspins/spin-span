@@ -1,0 +1,84 @@
+# frozen_string_literal: true
+
+module SpinSpan
+  # A length of time in seconds. Units, `and` and `*` return another Span, `ago` and
+  # friends a Time, `to_i` and `to_f` the seconds and `to_ms` the milliseconds. A number
+  # with no unit counts as seconds.
+  class Span
+    include Comparable
+
+    MINUTE = 60
+    HOUR = 60 * MINUTE
+    DAY = 24 * HOUR
+    WEEK = 7 * DAY
+    MONTH = 30 * DAY
+    YEAR = 365 * DAY
+
+    # base is what `and` adds value to, in seconds.
+    def initialize(value, base = 0)
+      @value = number(value)
+      @base = base
+    end
+
+    def seconds = span(1)
+    def minutes = span(MINUTE)
+    def hours = span(HOUR)
+    def days = span(DAY)
+    def weeks = span(WEEK)
+    def months = span(MONTH)
+    def years = span(YEAR)
+
+    alias second seconds
+    alias minute minutes
+    alias hour hours
+    alias day days
+    alias week weeks
+    alias month months
+    alias year years
+
+    # Starts another amount to add: about(1).hour.and(30).minutes.
+    def and(other)
+      return Span.new(total + other.total) if other.is_a?(Span)
+
+      Span.new(other, total)
+    end
+
+    def *(factor) = Span.new(total * factor)
+
+    def before(time) = time - total
+    def after(time) = time + total
+    def ago = before(Time.now)
+    def from_now = after(Time.now)
+
+    def to_i = total.to_i
+    def to_f = total.to_f
+
+    # Whole milliseconds, for clocks that count in them.
+    def to_ms = (total * 1000).round.to_i
+
+    def to_s = total.to_s
+
+    # Compares with a Span or a number of seconds. nil for anything else.
+    def <=>(other)
+      return total <=> other.total if other.is_a?(Span)
+
+      other.is_a?(Integer) || other.is_a?(Float) ? total <=> other : nil
+    end
+
+    protected
+
+    def total = @base + @value
+
+    private
+
+    def span(unit) = Span.new(@base + @value * unit)
+
+    # A String must hold a number: "3" or "1.5".
+    def number(value)
+      return value if value.is_a?(Integer) || value.is_a?(Float)
+      raise TypeError, "expected a number, got #{value.inspect}" unless value.is_a?(String)
+
+      value.match?(/\A\s*[-+]?\d+\s*\z/) ? value.to_i : Float(value)
+    end
+  end
+end

@@ -1,0 +1,66 @@
+# Public signatures of SpinSpan, written by hand and shipped in the gem.
+#
+# A Spinel build with `--rbs sig` trusts them, so keep them in step with lib/:
+# bin/verify validates them and builds the parity test with them.
+module SpinSpan
+  VERSION: String
+
+  # How many times the library body has run (1 once loaded, whatever the require order).
+  def self.init_count: () -> Integer
+
+  def self.[]: (untyped value) -> Span
+
+  private
+
+  def about: (untyped value) -> Span
+  def exactly: (untyped value) -> Span
+
+  public
+
+  class Span
+    include Comparable
+
+    MINUTE: Integer
+    HOUR: Integer
+    DAY: Integer
+    WEEK: Integer
+    MONTH: Integer
+    YEAR: Integer
+
+    # A number, or a String holding one.
+    def initialize: (untyped value, ?untyped base) -> void
+
+    def seconds: () -> Span
+    def minutes: () -> Span
+    def hours: () -> Span
+    def days: () -> Span
+    def weeks: () -> Span
+    def months: () -> Span
+    def years: () -> Span
+
+    alias second seconds
+    alias minute minutes
+    alias hour hours
+    alias day days
+    alias week weeks
+    alias month months
+    alias year years
+
+    def and: (untyped other) -> Span
+
+    def *: (untyped factor) -> Span
+
+    def before: (Time time) -> Time
+    def after: (Time time) -> Time
+    def ago: () -> Time
+    def from_now: () -> Time
+
+    def to_i: () -> Integer
+    def to_f: () -> Float
+    def to_ms: () -> Integer
+    def to_s: () -> String
+
+    # nil when other is neither a Span nor a number.
+    def <=>: (untyped other) -> Integer?
+  end
+end
