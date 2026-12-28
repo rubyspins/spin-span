@@ -14,13 +14,9 @@ module SpinSpan
 
   @init_count = (@init_count || 0) + 1
 
-  def self.init_count
-    @init_count
-  end
+  def self.init_count = @init_count
 
-  def self.[](value)
-    Span.new(value)
-  end
+  def self.[](value) = Span.new(value)
 
   private
 
