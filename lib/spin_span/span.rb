@@ -43,7 +43,7 @@ module SpinSpan
       Span.new(other, total)
     end
 
-    def *(factor) = Span.new(total * factor)
+    def *(other) = Span.new(total * other)
 
     def before(time) = time - total
     def after(time) = time + total

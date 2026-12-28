@@ -1,0 +1,12 @@
+inherit_gem:
+  spin-lint: config/rubocop.yml
+inherit_mode:
+  merge: [Exclude]
+
+# The packaging tools are scripts that run by themselves, from spin-gem-template.
+Metrics:
+  Exclude: [bin/**/*]
+Style/GlobalVars:
+  Exclude: [bin/**/*]
+Lint/DuplicateBranch:
+  Exclude: [bin/support/compat_report.rb]

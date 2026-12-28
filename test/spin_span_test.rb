@@ -39,7 +39,7 @@ puts "and_span=#{about(1).hour.and(about(30).minutes).to_i}"
 puts "and_no_unit=#{about(1).minute.and(5).to_i}"
 
 puts "equal=#{about(60).minutes == about(1).hour} #{about(2).minutes == 120} #{about(2).minutes == about(1).minute}"
-puts "not_equal=#{about(2).minutes == "120"} #{about(2).minutes == nil}"
+puts "not_equal=#{about(2).minutes == "120"} #{about(2).minutes.nil?}"
 puts "compare=#{about(2).hours > about(90).minutes} #{about(2).hours < 7200} #{about(2).hours <= 7200} #{about(1).day >= about(2).days}"
 puts "between=#{about(5).minutes.between?(about(1).minute, about(1).hour)} #{about(2).days.clamp(about(1).hour, about(1).day).to_i}"
 puts "sort=#{[about(1).hour, about(1).minute, about(1).day].sort.map(&:to_i).inspect} #{[about(1).hour, about(2).hours].max.to_i}"
