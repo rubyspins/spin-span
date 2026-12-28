@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-28)
+
+- The code is formatted with [spin-lint](https://github.com/rubyspins/spin-lint). The gem's behavior does not change.
+
 ## 0.1.0 (2026-12-25)
 
 First version: the time half of [unpatched](https://github.com/rkh/unpatched) 0.0.1,
