@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-31)
+
+- The gem's files have no `# frozen_string_literal: true`: run Ruby with `--enable-frozen-string-literal` to freeze string literals, as Spinel does.
+
 ## 0.2.0 (2026-12-31)
 
 - `in_words` puts a span into words: `about(200).minutes.in_words` is `"3 hours"`. `count` and `unit` give the parts, for
