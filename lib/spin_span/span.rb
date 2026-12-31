@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinSpan
   # A length of time in seconds. Units, `and` and `*` return another Span, `ago` and
   # friends a Time, `to_i` and `to_f` the seconds and `to_ms` the milliseconds. A number
