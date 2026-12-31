@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-31)
 
 - `in_words` puts a span into words: `about(200).minutes.in_words` is `"3 hours"`. `count` and `unit` give the parts, for
   translations. `SpinSpan.between(from, to)` is the span between two times.
