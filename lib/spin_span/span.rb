@@ -58,6 +58,33 @@ module SpinSpan
 
     def to_s = total.to_s
 
+    # The largest unit that fits, "second" to "year", and how many whole ones there are.
+    # Weeks are left out: people say 14 days.
+    def unit
+      seconds = total.to_i.abs
+      return "second" if seconds < MINUTE
+      return "minute" if seconds < HOUR
+      return "hour" if seconds < DAY
+      return "day" if seconds < MONTH
+
+      seconds < YEAR ? "month" : "year"
+    end
+
+    def count
+      seconds = total.to_i.abs
+      case unit
+      when "second" then seconds
+      when "minute" then seconds / MINUTE
+      when "hour" then seconds / HOUR
+      when "day" then seconds / DAY
+      when "month" then seconds / MONTH
+      else seconds / YEAR
+      end
+    end
+
+    # "3 hours", without a sign.
+    def in_words = "#{count} #{unit}#{"s" unless count == 1}"
+
     # Compares with a Span or a number of seconds. nil for anything else.
     def <=>(other)
       return total <=> other.total if other.is_a?(Span)

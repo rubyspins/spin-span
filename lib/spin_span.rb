@@ -18,6 +18,9 @@ module SpinSpan
 
   def self.[](value) = Span.new(value)
 
+  # The span from one Time to another, negative when to comes first.
+  def self.between(from, to) = Span.new(to - from)
+
   private
 
   def about(value) = Span.new(value)
