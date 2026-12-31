@@ -54,6 +54,15 @@ puts "from_now=#{(about(2).hours.from_now - Time.now - 7200).abs < 5}"
 recent = (SpinSpan[2].days.ago..)
 puts "range=#{recent.cover?(Time.now)} #{recent.cover?(about(3).days.ago)}"
 
+def words(seconds) = "#{seconds}: #{about(seconds).in_words}"
+
+[0, 1, 59, 60, 119, 120, 3599, 3600, 86_399, 86_400, 86_400 * 29, 86_400 * 30, 86_400 * 364, 86_400 * 365, 86_400 * 800].each do |seconds|
+  puts words(seconds)
+end
+puts "words_negative=#{about(-3).hours.in_words} float=#{exactly(1.5).hours.in_words}"
+puts "parts=#{about(3).hours.count} #{about(3).hours.unit}"
+puts "span_between=#{SpinSpan.between(now - 7200, now).in_words} #{SpinSpan.between(now, now - 90).to_i}"
+
 error("not_a_number") { about("soon") }
 error("nil") { about(nil) }
 error("and_nil") { about(1).day.and(nil) }

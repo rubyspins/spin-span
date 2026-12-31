@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-31)
 
+- `in_words` puts a span into words: `about(200).minutes.in_words` is `"3 hours"`. `count` and `unit` give the parts, for
+  translations. `SpinSpan.between(from, to)` is the span between two times.
 - Needs Ruby 3.4 or later. Ruby 3.2 has reached the end of its life, and 3.3 does in March 2027.
 
 ## 0.1.1 (2026-12-28)

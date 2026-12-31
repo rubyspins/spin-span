@@ -10,6 +10,9 @@ module SpinSpan
 
   def self.[]: (untyped value) -> Span
 
+  # The span from one Time to another, negative when to comes first.
+  def self.between: (Time from, Time to) -> Span
+
   private
 
   def about: (untyped value) -> Span
@@ -59,6 +62,11 @@ module SpinSpan
     def to_f: () -> Float
     def to_ms: () -> Integer
     def to_s: () -> String
+
+    # The largest unit that fits, "second" to "year", and how many whole ones there are.
+    def unit: () -> String
+    def count: () -> Integer
+    def in_words: () -> String
 
     # nil when other is neither a Span nor a number.
     def <=>: (untyped other) -> Integer?

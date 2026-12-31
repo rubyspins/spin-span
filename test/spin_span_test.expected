@@ -1,4 +1,4 @@
-version=0.1.1
+version=0.2.0
 init_count=1
 units=[1, 60, 3600, 86400, 604800, 2592000, 31536000]
 plurals=[2, 120, 7200, 172800, 1209600, 5184000, 63072000]
@@ -26,6 +26,24 @@ in_class=2026-09-26 12:00:00
 ago=true
 from_now=true
 range=true false
+0: 0 seconds
+1: 1 second
+59: 59 seconds
+60: 1 minute
+119: 1 minute
+120: 2 minutes
+3599: 59 minutes
+3600: 1 hour
+86399: 23 hours
+86400: 1 day
+2505600: 29 days
+2592000: 1 month
+31449600: 12 months
+31536000: 1 year
+69120000: 2 years
+words_negative=3 hours float=1 hour
+parts=3 hour
+span_between=2 hours -90
 not_a_number=ArgumentError
 nil=TypeError
 and_nil=TypeError
