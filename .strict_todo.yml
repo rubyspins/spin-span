@@ -1,0 +1,14 @@
+# What strict mode would refuse in the files that are not strict yet. Written by spin-strict --todo: fix and remove, don't add.
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#* *: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#<=> <=>: 2
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#and +: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#number inspect: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#number is_a?: 3
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#span *: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#span +: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#to_ms *: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#to_ms round: 1
+strict/dynamic-call lib/spin_span/span.rb SpinSpan::Span#total +: 1
+strict/widened-parameter lib/spin_span/span.rb SpinSpan::Span#number value: 1
+strict/widened-return lib/spin_span/span.rb SpinSpan::Span#number number: 1
+strict/widened-return lib/spin_span/span.rb SpinSpan::Span#total total: 1

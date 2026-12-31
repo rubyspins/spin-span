@@ -1,3 +1,5 @@
+# strict: true
+
 require_relative "spin_span/span"
 
 # Time spans without a monkey patch, after Konstantin Haase's unpatched.
