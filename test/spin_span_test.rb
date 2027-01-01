@@ -67,7 +67,6 @@ LOCALES = %w[en ja uk].freeze
 MINUTE_S = 60
 HOUR_S = 3600
 DAY_S = 86_400
-WEEK_S = 7 * DAY_S
 MONTH_S = 30 * DAY_S
 YEAR_S = 365 * DAY_S
 
@@ -79,10 +78,9 @@ end
 
 [0, 1, 59, MINUTE_S, 119, 2 * MINUTE_S, 11 * MINUTE_S, 21 * MINUTE_S, HOUR_S - 1,
  HOUR_S, 2 * HOUR_S - 1, 2 * HOUR_S, 3 * HOUR_S, 11 * HOUR_S, 21 * HOUR_S, DAY_S - 1,
- DAY_S, 2 * DAY_S - 1, 2 * DAY_S, 5 * DAY_S, WEEK_S - 1,
- WEEK_S, 2 * WEEK_S - 1, 2 * WEEK_S, MONTH_S - 1,
- MONTH_S, 2 * MONTH_S - 1, 2 * MONTH_S, 11 * MONTH_S, YEAR_S - 1,
- YEAR_S, 2 * YEAR_S - 1, 2 * YEAR_S, 11 * YEAR_S, 21 * YEAR_S].each do |seconds|
+ DAY_S, 2 * DAY_S - 1, 2 * DAY_S, 5 * DAY_S, 7 * DAY_S, 14 * DAY_S, 21 * DAY_S, MONTH_S - 1,
+ MONTH_S, 2 * MONTH_S - 1, 2 * MONTH_S, 11 * MONTH_S, 360 * DAY_S, YEAR_S - 1,
+ YEAR_S, 2 * YEAR_S - 1, 2 * YEAR_S, 11 * YEAR_S, 21 * YEAR_S, 111 * YEAR_S, 122 * YEAR_S].each do |seconds|
   show_relative(seconds)
 end
 
@@ -90,12 +88,19 @@ end
   show_relative(seconds, include_seconds: true)
 end
 
-[-59, -MINUTE_S, -3 * HOUR_S, -DAY_S, -2 * WEEK_S, -5 * MONTH_S, -11 * YEAR_S, -21 * YEAR_S].each do |seconds|
+[-59, -MINUTE_S, -3 * HOUR_S, -DAY_S, -14 * DAY_S, -5 * MONTH_S, -11 * YEAR_S, -21 * YEAR_S].each do |seconds|
   show_relative(seconds)
 end
 [-1, -21, -59].each { |seconds| show_relative(seconds, include_seconds: true) }
 
+# Every phrase: each unit, both ways, with a count for each Ukrainian plural form.
+COUNTS = [1, 2, 5, -1, -2, -5].freeze
+[1, MINUTE_S, HOUR_S, DAY_S, MONTH_S, YEAR_S].each do |unit|
+  COUNTS.each { |count| show_relative(count * unit, include_seconds: true) }
+end
+
 puts "rel_locales=#{%w[uk-UA JA_jp fr].push("").map { |locale| about(1).day.ago_in_words(locale:) }.join(" | ")}"
+puts "rel_symbol=#{about(2).hours.ago_in_words(locale: :ja)} nil=#{about(2).hours.ago_in_words(locale: nil)}"
 puts "time_ago=#{SpinSpan.time_ago(now - 3 * HOUR_S, now:, locale: "ja")} | #{SpinSpan.time_ago(now + 3 * HOUR_S, now:, locale: "uk")} | #{SpinSpan.time_ago(now - 21, now:, locale: "uk", include_seconds: true)} | #{SpinSpan.time_ago(Time.now)}"
 
 error("not_a_number") { about("soon") }

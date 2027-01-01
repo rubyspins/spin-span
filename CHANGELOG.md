@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `Span#ago_in_words` and `SpinSpan.time_ago` format past and future relative times in English, Japanese and Ukrainian (with weeks, `"just now"` under a minute, and `include_seconds: true` for seconds).
+- `Span#ago_in_words` and `SpinSpan.time_ago` say "3 hours ago" and "in 3 hours" in English, Japanese and Ukrainian. Under a minute is "just now", or seconds with `include_seconds: true`.
 - `bin/strict` refuses new dynamic calls when the gem is compiled. The gem's behavior does not change.
 
 ## 0.2.1 (2026-12-31)

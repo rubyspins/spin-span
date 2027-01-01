@@ -64,21 +64,23 @@ rel 86400: 1 day ago | 1日前 | 1 день тому
 rel 172799: 1 day ago | 1日前 | 1 день тому
 rel 172800: 2 days ago | 2日前 | 2 дні тому
 rel 432000: 5 days ago | 5日前 | 5 днів тому
-rel 604799: 6 days ago | 6日前 | 6 днів тому
-rel 604800: 1 week ago | 1週間前 | 1 тиждень тому
-rel 1209599: 1 week ago | 1週間前 | 1 тиждень тому
-rel 1209600: 2 weeks ago | 2週間前 | 2 тижні тому
-rel 2591999: 4 weeks ago | 4週間前 | 4 тижні тому
+rel 604800: 7 days ago | 7日前 | 7 днів тому
+rel 1209600: 14 days ago | 14日前 | 14 днів тому
+rel 1814400: 21 days ago | 21日前 | 21 день тому
+rel 2591999: 29 days ago | 29日前 | 29 днів тому
 rel 2592000: 1 month ago | 1か月前 | 1 місяць тому
 rel 5183999: 1 month ago | 1か月前 | 1 місяць тому
 rel 5184000: 2 months ago | 2か月前 | 2 місяці тому
 rel 28512000: 11 months ago | 11か月前 | 11 місяців тому
-rel 31535999: 11 months ago | 11か月前 | 11 місяців тому
+rel 31104000: 12 months ago | 12か月前 | 12 місяців тому
+rel 31535999: 12 months ago | 12か月前 | 12 місяців тому
 rel 31536000: 1 year ago | 1年前 | 1 рік тому
 rel 63071999: 1 year ago | 1年前 | 1 рік тому
 rel 63072000: 2 years ago | 2年前 | 2 роки тому
 rel 346896000: 11 years ago | 11年前 | 11 років тому
 rel 662256000: 21 years ago | 21年前 | 21 рік тому
+rel 3500496000: 111 years ago | 111年前 | 111 років тому
+rel 3847392000: 122 years ago | 122年前 | 122 роки тому
 rel_sec 0: just now | たった今 | щойно
 rel_sec 1: 1 second ago | 1秒前 | 1 секунду тому
 rel_sec 2: 2 seconds ago | 2秒前 | 2 секунди тому
@@ -92,14 +94,51 @@ rel -59: just now | たった今 | щойно
 rel -60: in 1 minute | 1分後 | через 1 хвилину
 rel -10800: in 3 hours | 3時間後 | через 3 години
 rel -86400: in 1 day | 1日後 | через 1 день
-rel -1209600: in 2 weeks | 2週間後 | через 2 тижні
+rel -1209600: in 14 days | 14日後 | через 14 днів
 rel -12960000: in 5 months | 5か月後 | через 5 місяців
 rel -346896000: in 11 years | 11年後 | через 11 років
 rel -662256000: in 21 years | 21年後 | через 21 рік
 rel_sec -1: in 1 second | 1秒後 | через 1 секунду
 rel_sec -21: in 21 seconds | 21秒後 | через 21 секунду
 rel_sec -59: in 59 seconds | 59秒後 | через 59 секунд
+rel_sec 1: 1 second ago | 1秒前 | 1 секунду тому
+rel_sec 2: 2 seconds ago | 2秒前 | 2 секунди тому
+rel_sec 5: 5 seconds ago | 5秒前 | 5 секунд тому
+rel_sec -1: in 1 second | 1秒後 | через 1 секунду
+rel_sec -2: in 2 seconds | 2秒後 | через 2 секунди
+rel_sec -5: in 5 seconds | 5秒後 | через 5 секунд
+rel_sec 60: 1 minute ago | 1分前 | 1 хвилину тому
+rel_sec 120: 2 minutes ago | 2分前 | 2 хвилини тому
+rel_sec 300: 5 minutes ago | 5分前 | 5 хвилин тому
+rel_sec -60: in 1 minute | 1分後 | через 1 хвилину
+rel_sec -120: in 2 minutes | 2分後 | через 2 хвилини
+rel_sec -300: in 5 minutes | 5分後 | через 5 хвилин
+rel_sec 3600: 1 hour ago | 1時間前 | 1 годину тому
+rel_sec 7200: 2 hours ago | 2時間前 | 2 години тому
+rel_sec 18000: 5 hours ago | 5時間前 | 5 годин тому
+rel_sec -3600: in 1 hour | 1時間後 | через 1 годину
+rel_sec -7200: in 2 hours | 2時間後 | через 2 години
+rel_sec -18000: in 5 hours | 5時間後 | через 5 годин
+rel_sec 86400: 1 day ago | 1日前 | 1 день тому
+rel_sec 172800: 2 days ago | 2日前 | 2 дні тому
+rel_sec 432000: 5 days ago | 5日前 | 5 днів тому
+rel_sec -86400: in 1 day | 1日後 | через 1 день
+rel_sec -172800: in 2 days | 2日後 | через 2 дні
+rel_sec -432000: in 5 days | 5日後 | через 5 днів
+rel_sec 2592000: 1 month ago | 1か月前 | 1 місяць тому
+rel_sec 5184000: 2 months ago | 2か月前 | 2 місяці тому
+rel_sec 12960000: 5 months ago | 5か月前 | 5 місяців тому
+rel_sec -2592000: in 1 month | 1か月後 | через 1 місяць
+rel_sec -5184000: in 2 months | 2か月後 | через 2 місяці
+rel_sec -12960000: in 5 months | 5か月後 | через 5 місяців
+rel_sec 31536000: 1 year ago | 1年前 | 1 рік тому
+rel_sec 63072000: 2 years ago | 2年前 | 2 роки тому
+rel_sec 157680000: 5 years ago | 5年前 | 5 років тому
+rel_sec -31536000: in 1 year | 1年後 | через 1 рік
+rel_sec -63072000: in 2 years | 2年後 | через 2 роки
+rel_sec -157680000: in 5 years | 5年後 | через 5 років
 rel_locales=1 день тому | 1日前 | 1 day ago | 1 day ago
+rel_symbol=2時間前 nil=2 hours ago
 time_ago=3時間前 | через 3 години | 21 секунду тому | just now
 not_a_number=ArgumentError
 nil=TypeError

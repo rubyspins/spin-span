@@ -87,13 +87,11 @@ module SpinSpan
     # Under a minute is "just now" unless include_seconds is true.
     # :reek:BooleanParameter
     def ago_in_words(locale: "en", include_seconds: false)
+      language = RelativeWords.language_of(locale.to_s)
       seconds = total.to_i
-      abs = seconds.abs
-      return RelativeWords.just_now(locale) if abs == 0 || (!include_seconds && abs < MINUTE)
+      return RelativeWords.just_now(language) if seconds == 0 || (!include_seconds && seconds.abs < MINUTE)
 
-      direction = seconds < 0 ? "future" : "past"
-      name = relative_unit(abs)
-      RelativeWords.format(name, relative_count(abs, name), direction, locale)
+      RelativeWords.format(unit, count, seconds < 0 ? "future" : "past", language)
     end
 
     # Compares with a Span or a number of seconds. nil for anything else.
@@ -110,30 +108,6 @@ module SpinSpan
     private
 
     def span(unit) = Span.new(@base + @value * unit)
-
-    def relative_unit(seconds)
-      return "second" if seconds < MINUTE
-      return "minute" if seconds < HOUR
-      return "hour" if seconds < DAY
-      return "day" if seconds < WEEK
-      return "week" if seconds < MONTH
-
-      seconds < YEAR ? "month" : "year"
-    end
-
-    def relative_count(seconds, name)
-      case name
-      when "second" then seconds
-      when "minute" then seconds / MINUTE
-      when "hour" then seconds / HOUR
-      when "day" then seconds / DAY
-      when "week" then seconds / WEEK
-      when "month"
-        months = seconds / MONTH
-        months > 11 ? 11 : months
-      else seconds / YEAR
-      end
-    end
 
     # A String must hold a number: "3" or "1.5".
     def number(value)
