@@ -63,6 +63,41 @@ puts "words_negative=#{about(-3).hours.in_words} float=#{exactly(1.5).hours.in_w
 puts "parts=#{about(3).hours.count} #{about(3).hours.unit}"
 puts "span_between=#{SpinSpan.between(now - 7200, now).in_words} #{SpinSpan.between(now, now - 90).to_i}"
 
+LOCALES = %w[en ja uk].freeze
+MINUTE_S = 60
+HOUR_S = 3600
+DAY_S = 86_400
+WEEK_S = 7 * DAY_S
+MONTH_S = 30 * DAY_S
+YEAR_S = 365 * DAY_S
+
+def show_relative(seconds, include_seconds: false)
+  parts = LOCALES.map { |locale| about(seconds).ago_in_words(locale:, include_seconds:) }
+  tag = include_seconds ? "rel_sec" : "rel"
+  puts "#{tag} #{seconds}: #{parts.join(" | ")}"
+end
+
+[0, 1, 59, MINUTE_S, 119, 2 * MINUTE_S, 11 * MINUTE_S, 21 * MINUTE_S, HOUR_S - 1,
+ HOUR_S, 2 * HOUR_S - 1, 2 * HOUR_S, 3 * HOUR_S, 11 * HOUR_S, 21 * HOUR_S, DAY_S - 1,
+ DAY_S, 2 * DAY_S - 1, 2 * DAY_S, 5 * DAY_S, WEEK_S - 1,
+ WEEK_S, 2 * WEEK_S - 1, 2 * WEEK_S, MONTH_S - 1,
+ MONTH_S, 2 * MONTH_S - 1, 2 * MONTH_S, 11 * MONTH_S, YEAR_S - 1,
+ YEAR_S, 2 * YEAR_S - 1, 2 * YEAR_S, 11 * YEAR_S, 21 * YEAR_S].each do |seconds|
+  show_relative(seconds)
+end
+
+[0, 1, 2, 4, 5, 11, 21, 59, MINUTE_S].each do |seconds|
+  show_relative(seconds, include_seconds: true)
+end
+
+[-59, -MINUTE_S, -3 * HOUR_S, -DAY_S, -2 * WEEK_S, -5 * MONTH_S, -11 * YEAR_S, -21 * YEAR_S].each do |seconds|
+  show_relative(seconds)
+end
+[-1, -21, -59].each { |seconds| show_relative(seconds, include_seconds: true) }
+
+puts "rel_locales=#{%w[uk-UA JA_jp fr].push("").map { |locale| about(1).day.ago_in_words(locale:) }.join(" | ")}"
+puts "time_ago=#{SpinSpan.time_ago(now - 3 * HOUR_S, now:, locale: "ja")} | #{SpinSpan.time_ago(now + 3 * HOUR_S, now:, locale: "uk")} | #{SpinSpan.time_ago(now - 21, now:, locale: "uk", include_seconds: true)} | #{SpinSpan.time_ago(Time.now)}"
+
 error("not_a_number") { about("soon") }
 error("nil") { about(nil) }
 error("and_nil") { about(1).day.and(nil) }
