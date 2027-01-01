@@ -33,7 +33,11 @@ about(1).hour * 3                    # => a span of 3 hours
 about(2).hours > about(90).minutes   # => true
 about(2).minutes == 120              # => true
 about(200).minutes.in_words          # => "3 hours"
+about(3).hours.ago_in_words          # => "3 hours ago"
+about(3).hours.ago_in_words(locale: "ja")         # => "3時間前"
+about(-3).hours.ago_in_words(locale: "uk")        # => "через 3 години"
 SpinSpan.between(post.created_at, Time.now).in_words # => "2 days"
+SpinSpan.time_ago(post.created_at, locale: "en")     # => "2 days ago"
 ```
 
 - Units, singular or plural: `seconds`, `minutes`, `hours`, `days`, `weeks`, `months`,
@@ -43,8 +47,12 @@ SpinSpan.between(post.created_at, Time.now).in_words # => "2 days"
   milliseconds, write `now_ms - about(1).day.to_ms`: `before` and `after` add seconds.
 - Spans compare with each other and with seconds, so `sort`, `max`, `between?` and
   `clamp` work.
-- `in_words` names the largest unit that fits and drops the rest, without a sign. Write
-  `"#{span.in_words} ago"` yourself, or translate `span.count` and `span.unit` (`"hour"`).
+- `in_words` names the largest unit that fits and drops the rest, without a sign.
+  `span.count` and `span.unit` (`"hour"`) give the parts.
+- `ago_in_words` and `SpinSpan.time_ago` say how long ago or how soon a time is in
+  English (`"en"`), Japanese (`"ja"`) and Ukrainian (`"uk"`); unknown locales get
+  English. Under a minute is `"just now"` unless `include_seconds: true`, and 7 to 29
+  days use weeks.
 - A number with no unit counts as seconds. Numeric strings work: `about("3").days`.
 
 ## Development
