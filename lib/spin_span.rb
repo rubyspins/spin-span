@@ -11,7 +11,7 @@ require_relative "spin_span/span"
 #
 # Or, with nothing included: SpinSpan[90].days.ago
 module SpinSpan
-  VERSION = "0.2.1"
+  VERSION = "0.3.0"
 
   @init_count = (@init_count || 0) + 1
 
