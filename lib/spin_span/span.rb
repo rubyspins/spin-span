@@ -83,6 +83,17 @@ module SpinSpan
     # "3 hours", without a sign.
     def in_words = "#{count} #{unit}#{"s" unless count == 1}"
 
+    # "3 hours ago", "3時間前", "3 години тому", or "in 3 hours" for a negative span.
+    # Under a minute is "just now" unless include_seconds is true.
+    # :reek:BooleanParameter
+    def ago_in_words(locale: "en", include_seconds: false)
+      language = RelativeWords.language_of(locale.to_s)
+      seconds = total.to_i
+      return RelativeWords.just_now(language) if seconds == 0 || (!include_seconds && seconds.abs < MINUTE)
+
+      RelativeWords.format(unit, count, seconds < 0 ? "future" : "past", language)
+    end
+
     # Compares with a Span or a number of seconds. nil for anything else.
     def <=>(other)
       return total <=> other.total if other.is_a?(Span)

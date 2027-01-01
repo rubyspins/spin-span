@@ -13,6 +13,9 @@ module SpinSpan
   # The span from one Time to another, negative when to comes first.
   def self.between: (Time from, Time to) -> Span
 
+  # How long ago time was, or how soon it comes, in English, Japanese or Ukrainian.
+  def self.time_ago: (Time time, ?now: Time, ?locale: String | Symbol | nil, ?include_seconds: bool) -> String
+
   private
 
   def about: (untyped value) -> Span
@@ -67,8 +70,20 @@ module SpinSpan
     def unit: () -> String
     def count: () -> Integer
     def in_words: () -> String
+    def ago_in_words: (?locale: String | Symbol | nil, ?include_seconds: bool) -> String
 
     # nil when other is neither a Span nor a number.
     def <=>: (untyped other) -> Integer?
+  end
+
+  module RelativeWords
+    NOW: Hash[String, String]
+    EN: Hash[String, String]
+    JA: Hash[String, String]
+    UK: Hash[String, String]
+
+    def self.language_of: (String locale) -> String
+    def self.just_now: (String language) -> String
+    def self.format: (String unit, Integer count, String direction, String language) -> String
   end
 end
